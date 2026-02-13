@@ -7,6 +7,25 @@ function useBrain() {
     const [category, setCategory] = useState("");
     const [target, setTarget] = useState("");
     const [data, setdata] = useState([]);
+    const [date,setdate]=useState(new Date());
+    const week=[ "sunday", "monday","tuesday","wednesday","thursday","friday","saturday"];
+    const day=week[date.getDay()];
+    const hours=date.getHours();
+    const min =date.getMinutes();
+    const [search,setsearch]=useState("");
+    const filteredArray=data.filter((task)=>
+    task.title.toLowerCase().includes(search.toLowerCase())||
+    task.Description.toLowerCase().includes(search.toLowerCase())
+    );
+
+    useEffect(()=>{
+        let interval=setInterval(()=>{
+            setdate(new Date());
+        },1000);
+
+        return ()=>clearInterval(interval);
+    },[]);
+        
     const categoryIcons = {
         coding: "💻",
         homework: "📚",
@@ -22,16 +41,24 @@ function useBrain() {
             Description,
             category,
             target,
-            categoryIcons
+            categoryIcons,
+            day,
+            create_hour:(new Date).getHours(),
+            create_min:(new Date).getMinutes(),
         }
 
         setdata((info) => [...info, rawdata]);
-        console.log(data);
 
         setTitle(""); setCategory(""); setDescription(""); setTarget("");
     }
 
-    return { setTitle, setDescription, setCategory, handleData, setTarget, title, Description, category, target, data };
+
+
+    function SearchLogic(val){
+        setsearch(val);
+    }
+
+    return { setTitle, setDescription, setCategory, handleData, setTarget, title, Description, category, target, filteredArray ,hours,SearchLogic};
 }
 
 export default useBrain;
